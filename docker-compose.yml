@@ -1,0 +1,54 @@
+x-app: &app
+  build: .
+  volumes:
+    - ./src:/app:ro
+    - ./data:/data
+  environment:
+    LAB_CASE: ${LAB_CASE:-normal}
+    TUITION_TEMPORARY: ${TUITION_TEMPORARY:-0}
+    TUITION_UNSAFE: ${TUITION_UNSAFE:-0}
+  depends_on:
+    rabbitmq:
+      condition: service_healthy
+
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: labpass
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  registration:
+    <<: *app
+    profiles: ["tools"]
+    entrypoint: ["python", "registration.py"]
+
+  email:
+    <<: *app
+    command: ["python", "email_service.py"]
+
+  tuition:
+    <<: *app
+    command: ["python", "tuition_service.py"]
+
+  schedule:
+    <<: *app
+    command: ["python", "schedule_service.py"]
+
+  statistics:
+    <<: *app
+    profiles: ["extra"]
+    command: ["python", "statistics_service.py"]
+
+volumes:
+  rabbitmq_data:
