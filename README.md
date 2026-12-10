@@ -1,4 +1,4 @@
-# Thực hành Publisher–Subscriber Pattern với RabbitMQ
+﻿# Thực hành Publisher–Subscriber Pattern với RabbitMQ
 
 **Sinh viên:** Nguyễn Trung Nghĩa  
 **Mã sinh viên:** 24020251
@@ -84,7 +84,7 @@ Khi tắt Học phí, Queue tạm thời bị xóa. Sau khi khởi động lại
 
 Ảnh minh chứng cho thấy Queue cũ và Queue mới có tên khác nhau, đồng thời log Học phí không xuất hiện thông báo đăng ký được xử lý. Cơ chế mất thông báo được xác định từ kết quả quan sát kết hợp với cấu hình Queue trong mã nguồn.
 
-![Queue tạm thời](screenshots/03a-offline-message-lost.webp)
+![Queue tạm thời](screenshots/03a-offline-message-lost.png)
 
 #### Thí nghiệm 3B: Sử dụng Durable Queue
 
@@ -129,7 +129,7 @@ Khi bật lại Học phí, chương trình nhận và xử lý đầy đủ 5 t
 
 **Kết quả thực nghiệm:** Bổ sung chương trình Thống kê mà không thay đổi mã nguồn `registration.py`. Khi hai sinh viên SV005 và SV006 đăng ký môn INT4001, chương trình Thống kê ghi nhận sĩ số tăng từ 1 lên 2. RabbitMQ đồng thời ghi nhận 4 Queue riêng có Consumer hoạt động.
 
-![Bổ sung Subscriber Thống kê](screenshots/04-new-subscriber.webp)
+![Bổ sung Subscriber Thống kê](screenshots/04-new-subscriber.png)
 
 ### Câu 5. Một thông báo bị gửi 2 lần: học phí có bị cộng 2 lần không? Sửa thế nào?
 
@@ -159,7 +159,7 @@ Sinh viên SV008 đăng ký môn INT5001 có 3 tín chỉ. Chương trình nhậ
 
 Log chương trình xuất hiện trạng thái `DUPLICATE` và gửi ACK cho thông báo trùng.
 
-![Khắc phục lỗi bằng Idempotent Consumer](screenshots/05b-idempotent-consumer.webp)
+![Khắc phục lỗi bằng Idempotent Consumer](screenshots/05b-idempotent-consumer.png)
 
 **Kết luận:** Sau khi áp dụng Idempotent Consumer, việc nhận lại cùng một thông báo không làm thay đổi tổng học phí.
 
@@ -184,3 +184,4 @@ RabbitMQ hỗ trợ triển khai mẫu kiến trúc này thông qua Fanout Excha
 ```powershell
 docker compose down
 ```
+
